@@ -40,7 +40,7 @@ code, pre, .mono, [data-testid="stMetricValue"], [data-testid="stMetricDelta"] {
 .topbar .stat {{ font-family:{MONO}; font-size:12px; color:{MUTED}; }}
 .topbar .stat b {{ color:{TEXT}; font-weight:500; }}
 .tag {{ font-family:{MONO}; font-size:11px; color:{MUTED}; border:1px solid #2a2e36; border-radius:3px; padding:1px 6px; margin-right:6px; }}
-.trace {{ font-family:{MONO}; font-size:12px; color:{MUTED}; white-space:pre; line-height:1.6; }}
+.trace {{ font-family:{MONO}; font-size:12px; color:{MUTED}; white-space:pre-wrap; overflow-wrap:anywhere; line-height:1.6; }}
 .excerpt {{ font-family:{MONO}; font-size:12px; color:#c9ccd2; background:#1c1f25; border-left:2px solid #2a2e36; padding:8px 12px; white-space:pre-wrap; }}
 textarea {{ font-family: {MONO} !important; font-size: 13px !important; }}
 .stTabs [data-baseweb="tab"] {{ font-family:{MONO}; font-size:13px; }}

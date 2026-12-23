@@ -5,11 +5,15 @@ WMT, XOM, ...), built straight from SEC EDGAR data. A Streamlit app has a screen
 company pages, cross-company comparison, semantic filing search, a SQL console, and an
 LLM agent. Add companies by editing `TICKERS` in `config.py`.
 
+![Company page: NVIDIA's key figures, revenue by quarter, and margins](docs/company.png)
+
 The agent's LLM router sends each question to the right tool:
 
 - **SQL**: exact quarterly numbers from SEC XBRL data, stored in DuckDB
 - **RAG**: narrative answers with citations, from 10-K and 10-Q text stored in ChromaDB
 - **Both**: a number plus the explanation behind it
+
+![Ask tab: the agent explains Intel's gross margin change, with cited filings, a step trace, and its SQL](docs/ask.png)
 
 ## Setup
 
@@ -48,7 +52,7 @@ To use Claude instead (better answers, paid), set `LLM_PROVIDER=anthropic` and
 
 ```bash
 python rag.py "What does NVIDIA say about export controls?"
-python agent.py "Why did gross margin fall in FY2026 Q1?"
+python agent.py "Why did Intel's gross margin change in its latest quarter?"
 streamlit run app.py
 python evaluate.py
 ```
@@ -133,8 +137,10 @@ between a free local model and a hosted one changes a single setting. Structured
 **SQL safety.** The model writes the SQL, so DuckDB is opened read-only and only a single
 SELECT/WITH statement is allowed.
 
-**Known limits.** Filing search covers each company's latest 10-K and two 10-Qs. The
-evaluation set is 8 questions, so it is a regression check, not a benchmark. This is a
+**Known limits.** Filing search covers each company's latest 10-K and two 10-Qs, so the
+agent can give an older quarter's numbers but often can't explain them. The evaluation set
+is 8 questions and checks for the key number, or a keyword plus a citation, not the whole
+explanation. It is a regression check, not a benchmark. This is a
 research project, not investment advice.
 
 **Ideas to extend it:** add banks (they need different line items), try other chunk
